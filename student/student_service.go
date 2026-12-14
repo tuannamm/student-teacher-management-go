@@ -76,7 +76,16 @@ func editStudent() {
 
 }
 
-func searchStudent() {}
+func searchStudent() {
+	fmt.Println("\n=====Tim kiem sinh vien=====")
+	id := utils.GetPositiveInt("- Nhap ID: ")
+	for _, student := range studentList {
+		if student.GetId() == id {
+			fmt.Println(student.GetInfo())
+		}
+	}
+
+}
 
 func listStudent() {
 	fmt.Println("\n=====Danh sach sinh vien=====")

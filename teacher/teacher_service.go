@@ -70,7 +70,19 @@ func editTeacher() {
 	}
 }
 
-func searchTeacher() {}
+func searchTeacher() {
+	fmt.Println("\n=====Tim kiem giao vien=====")
+	if len(teacherList) == 0 {
+		fmt.Println("Khong co giao vien trong danh sach")
+		return
+	}
+	id := utils.GetPositiveInt("- Nhap ID: ")
+	for _, student := range teacherList {
+		if student.GetId() == id {
+			fmt.Println(student.GetInfo())
+		}
+	}
+}
 
 func listTeacher() {
 	fmt.Println("\n=====Danh sach giao vien=====")
