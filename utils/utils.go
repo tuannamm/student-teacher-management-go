@@ -17,6 +17,18 @@ func ReadInput(prompt string) string {
 	return strings.TrimSpace(input)
 }
 
+func GetPositiveFloat(prompt string) float64 {
+	for {
+		input := ReadInput(prompt)
+		value, err := strconv.ParseFloat(input, 64)
+		if err == nil && value > 0 {
+			return value
+		}
+
+		fmt.Println("Gia tri khong hop le! Hay nhap so thuc duong")
+	}
+}
+
 func GetPositiveInt(prompt string) int {
 	for {
 		input := ReadInput(prompt)
@@ -26,6 +38,16 @@ func GetPositiveInt(prompt string) int {
 		}
 
 		fmt.Println("Gia tri khong hop le! Hay nhap so nguyen duong")
+	}
+}
+
+func GetNonEmptyString(prompt string) string {
+	for {
+		input := ReadInput(prompt)
+		if input != "" {
+			return input
+		}
+		fmt.Println("Gia tri khong hop le!")
 	}
 }
 
