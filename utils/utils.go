@@ -10,6 +10,10 @@ import (
 	"strings"
 )
 
+type HasId interface {
+	GetId() int
+}
+
 func ReadInput(prompt string) string {
 	fmt.Print(prompt)
 	reader := bufio.NewReader(os.Stdin)
@@ -49,6 +53,15 @@ func GetNonEmptyString(prompt string) string {
 		}
 		fmt.Println("Gia tri khong hop le!")
 	}
+}
+
+func CheckDuplicateID[T HasId](id int, list []T) bool {
+	for _, item := range list {
+		if id == item.GetId() {
+			return true
+		}
+	}
+	return false
 }
 
 func ClearScreen() {

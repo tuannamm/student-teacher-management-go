@@ -9,8 +9,17 @@ import (
 var teacherList []Teacher
 
 func addTeacher() {
+	var id int
 	fmt.Println("\n=====Them giao vien=====")
-	id := utils.GetPositiveInt("- Nhap ID: ")
+
+	for {
+		id = utils.GetPositiveInt("- Nhap ID: ")
+		if utils.CheckDuplicateID(id, teacherList) {
+			fmt.Println("ID da ton tai!")
+			continue
+		}
+		break
+	}
 	name := utils.GetNonEmptyString("- Nhap ten: ")
 	subject := utils.GetNonEmptyString("- Nhap mon day: ")
 	baseSalary := utils.GetPositiveFloat("- Nhap luong co ban: ")

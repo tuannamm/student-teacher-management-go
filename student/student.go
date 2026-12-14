@@ -21,3 +21,7 @@ func (s Student) CalculateAverageScore() float64 {
 
 	return total / float64(len(s.Scores))
 }
+
+func (s Student) GetId() int {
+	return s.ID
+}

@@ -17,3 +17,7 @@ func (s Teacher) GetInfo() string {
 func (s Teacher) CalculateSalary() float64 {
 	return s.BaseSalary + s.Bonus
 }
+
+func (s Teacher) GetId() int {
+	return s.ID
+}

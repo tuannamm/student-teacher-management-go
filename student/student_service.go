@@ -10,8 +10,18 @@ var studentList []Student
 
 func addStudent() {
 	var scores []float64
+	var id int
+
 	fmt.Println("\n=====Them sinh vien=====")
-	id := utils.GetPositiveInt("- Nhap ID: ")
+	for {
+		id = utils.GetPositiveInt("- Nhap ID: ")
+		if utils.CheckDuplicateID(id, studentList) {
+			fmt.Println("ID da ton tai!")
+			continue
+		}
+		break
+	}
+
 	name := utils.GetNonEmptyString("- Nhap ten: ")
 	class := utils.GetNonEmptyString("- Nhap lop: ")
 	totalPoint := utils.GetPositiveInt("- Nhap so luong diem: ")
