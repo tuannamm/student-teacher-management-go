@@ -43,7 +43,38 @@ func addStudent() {
 
 func deleteStudent() {}
 
-func editStudent() {}
+func editStudent() {
+	var id int
+	var updatedStudent Student
+	fmt.Println("\n=====Chinh sua sinh vien=====")
+
+	id = utils.GetPositiveInt("- Nhap ID hoc sinh can sua: ")
+	if utils.CheckDuplicateID(id, studentList) {
+		for index, student := range studentList {
+			if student.GetId() == id {
+				fmt.Println("Nhap thong tin can sua (Nhan enter de giu gia tri hien tai)")
+				name := utils.GetOptionalString(fmt.Sprintf("- Nhap ten (%s): ", student.Name), student.Name)
+				class := utils.GetOptionalString(fmt.Sprintf("- Nhap lop (%s): ", student.Class), student.Class)
+
+				newScores := make([]float64, len(student.Scores))
+				for index, score := range newScores {
+					newScores[index] = utils.GetOptionalFloat(fmt.Sprintf("- Nhap diem %d (%.2f): ", index+1, student.Scores[index]), score)
+				}
+
+				updatedStudent = Student{
+					ID:     id,
+					Name:   name,
+					Class:  class,
+					Scores: newScores,
+				}
+
+				studentList[index] = updatedStudent
+
+			}
+		}
+	}
+
+}
 
 func searchStudent() {}
 

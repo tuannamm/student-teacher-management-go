@@ -55,6 +55,26 @@ func GetNonEmptyString(prompt string) string {
 	}
 }
 
+func GetOptionalString(prompt string, oldValue string) string {
+	input := ReadInput(prompt)
+	if input == "" {
+		return oldValue
+	}
+	return input
+}
+
+func GetOptionalFloat(prompt string, oldValue float64) float64 {
+	input := ReadInput(prompt)
+	value, err := strconv.ParseFloat(input, 64)
+	if err == nil && value > 0 {
+		return value
+	}
+	if input == "" {
+		return oldValue
+	}
+	return value
+}
+
 func CheckDuplicateID[T HasId](id int, list []T) bool {
 	for _, item := range list {
 		if id == item.GetId() {

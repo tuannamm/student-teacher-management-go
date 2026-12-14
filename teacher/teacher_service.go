@@ -38,11 +38,50 @@ func addTeacher() {
 
 func deleteTeacher() {}
 
-func editTeacher() {}
+func editTeacher() {
+	var id int
+	var updatedTeacher Teacher
+	fmt.Println("\n=====Chinh sua giao vien=====")
+
+	id = utils.GetPositiveInt("- Nhap ID giao vien can sua: ")
+	if utils.CheckDuplicateID(id, teacherList) {
+		for index, teacher := range teacherList {
+			if teacher.GetId() == id {
+				fmt.Println("Nhap thong tin can sua (Nhan enter de giu gia tri hien tai)")
+				name := utils.GetOptionalString(fmt.Sprintf("- Nhap ten (%s): ", teacher.Name), teacher.Name)
+				subject := utils.GetOptionalString(fmt.Sprintf("- Nhap mon (%s): ", teacher.Subject), teacher.Subject)
+				salary := utils.GetOptionalFloat(fmt.Sprintf("- Nhap luong co ban (%.2f): ", teacher.BaseSalary), teacher.BaseSalary)
+				bonus := utils.GetOptionalFloat(fmt.Sprintf("- Nhap bonus (%.2f): ", teacher.Bonus), teacher.Bonus)
+
+				updatedTeacher = Teacher{
+					ID:         id,
+					Name:       name,
+					Subject:    subject,
+					BaseSalary: salary,
+					Bonus:      bonus,
+				}
+
+				teacherList[index] = updatedTeacher
+
+			}
+		}
+	} else {
+		fmt.Println("Khong tim thay giao vien!")
+	}
+}
 
 func searchTeacher() {}
 
-func listTeacher() {}
+func listTeacher() {
+	fmt.Println("\n=====Danh sach giao vien=====")
+	if len(teacherList) == 0 {
+		fmt.Println("Khong co giao vien trong danh sach")
+		return
+	}
+	for _, s := range teacherList {
+		fmt.Printf(s.GetInfo())
+	}
+}
 
 func TeacherMenu() {
 	for {

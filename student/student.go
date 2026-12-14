@@ -10,7 +10,7 @@ type Student struct {
 }
 
 func (s Student) GetInfo() string {
-	return fmt.Sprintf("ID: %d | Name: %s | Class: %s | Diem TB: %.2f", s.ID, s.Name, s.Class, s.CalculateAverageScore())
+	return fmt.Sprintf("ID: %d | Name: %s | Class: %s | Diem TB: %.2f\n", s.ID, s.Name, s.Class, s.CalculateAverageScore())
 }
 
 func (s Student) CalculateAverageScore() float64 {
@@ -24,4 +24,8 @@ func (s Student) CalculateAverageScore() float64 {
 
 func (s Student) GetId() int {
 	return s.ID
+}
+
+func (s Student) UpdateInfo(info *Student) {
+
 }
