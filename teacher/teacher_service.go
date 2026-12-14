@@ -6,7 +6,26 @@ import (
 	"github.com/namntt/student-teacher-management/utils"
 )
 
-func addTeacher() {}
+var teacherList []Teacher
+
+func addTeacher() {
+	fmt.Println("\n=====Them giao vien=====")
+	id := utils.GetPositiveInt("- Nhap ID: ")
+	name := utils.GetNonEmptyString("- Nhap ten: ")
+	subject := utils.GetNonEmptyString("- Nhap mon day: ")
+	baseSalary := utils.GetPositiveFloat("- Nhap luong co ban: ")
+	bonus := utils.GetPositiveFloat("- Nhap thuong: ")
+
+	newTeacher := Teacher{
+		ID:         id,
+		Name:       name,
+		Subject:    subject,
+		BaseSalary: baseSalary,
+		Bonus:      bonus,
+	}
+
+	teacherList = append(teacherList, newTeacher)
+}
 
 func deleteTeacher() {}
 

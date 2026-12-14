@@ -44,7 +44,7 @@ func listStudent() {
 		return
 	}
 	for _, s := range studentList {
-		fmt.Printf("%+v\n", s)
+		fmt.Printf(s.GetInfo())
 	}
 }
 
