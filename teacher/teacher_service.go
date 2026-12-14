@@ -36,7 +36,15 @@ func addTeacher() {
 	teacherList = append(teacherList, newTeacher)
 }
 
-func deleteTeacher() {}
+func deleteTeacher() {
+	fmt.Println("\n=====Xoa giao vien=====")
+	id := utils.GetPositiveInt("Nhap id sinh vien can xoa: ")
+	for i, teacher := range teacherList {
+		if id == teacher.ID {
+			teacherList = append(teacherList[:i], teacherList[i+1:]...)
+		}
+	}
+}
 
 func editTeacher() {
 	var id int
